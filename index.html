@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resurrected Life Fellowship · Pune  Pastor Sharvik Londhe</title>
+<meta name="description" content="Resurrected Life Fellowship, Pune  an apostolic church founded by Pastor Sharvik Londhe. Bringing the Power of Jesus Christ to every heart in Pune and beyond.">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1026;
+  --night-2:#141a3a;
+  --night-3:#1c2350;
+  --gold:#e7b962;
+  --gold-bright:#f6d489;
+  --gold-deep:#b8862f;
+  --ivory:#faf6ec;
+  --ivory-dim:#cfc9bb;
+  --muted:#8e94b8;
+  --accent:#7f9cf5;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--night);color:var(--ivory);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--gold);color:var(--night)}
+
+h1,h2,h3,.serif{font-family:var(--serif)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+section{position:relative;padding:110px 6vw}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+
+/* ---------- Shimmering gold text ---------- */
+.gold-shimmer{
+  background:linear-gradient(110deg,var(--gold-deep) 0%,var(--gold-bright) 35%,#fff3d6 50%,var(--gold-bright) 65%,var(--gold-deep) 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:shimmer 5s linear infinite;
+}
+@keyframes shimmer{to{background-position:220% center}}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+h2.section-title{font-size:clamp(2.1rem,4.4vw,3.3rem);font-weight:600;line-height:1.12;margin-bottom:14px}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:560px}
+.center{text-align:center}.center .section-sub{margin:0 auto}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:60px;font-weight:600;font-size:.92rem;letter-spacing:.04em;transition:.35s cubic-bezier(.2,.8,.2,1);cursor:pointer;border:none;font-family:var(--sans)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));color:#241803;box-shadow:0 8px 30px rgba(231,185,98,.35)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(231,185,98,.5)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ivory);border:1px solid rgba(231,185,98,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(231,185,98,.14);border-color:var(--gold);transform:translateY(-3px)}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.6s}
+
+/* ============ NAV ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5vw;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s,padding .4s}
+.site-header.scrolled{background:rgba(11,16,38,.96);border-bottom:1px solid rgba(231,185,98,.15);padding:12px 5vw}
+.brand{display:flex;align-items:center;gap:13px;position:relative;z-index:120}
+.brand-cross{width:44px;height:44px;flex:none}
+.brand-name{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.1}
+.brand-name small{display:block;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.nav-drawer{position:static}
+.nav-links{display:flex;gap:clamp(14px,2vw,30px);align-items:center;list-style:none;position:fixed;top:0;left:0;right:0;height:62px;padding:0 5vw 0 clamp(200px,28vw,320px);justify-content:flex-end;z-index:110;margin:0;pointer-events:none}
+.nav-links li{pointer-events:auto}
+.site-header.scrolled~.nav-drawer .nav-links{height:52px}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--ivory-dim);letter-spacing:.04em;position:relative;padding:4px 0;transition:.3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--gold);transition:.35s}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.nav-give{padding:10px 26px;border-radius:40px;background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));color:#241803!important;font-weight:600;display:inline-flex;align-items:center;line-height:1.2}
+.nav-links a.nav-give::after{display:none}
+.nav-links a.nav-give:hover{color:#241803!important;transform:translateY(-2px);box-shadow:0 8px 24px rgba(231,185,98,.4)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:121;position:relative}
+.burger span{width:26px;height:2px;background:var(--gold);transition:.3s;border-radius:2px;display:block}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 6vw 80px;background:radial-gradient(ellipse 90% 65% at 50% -10%,#2a3370 0%,var(--night-2) 45%,var(--night) 100%);overflow:hidden}
+.hero-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+/* rotating heavenly rays */
+.rays{position:absolute;top:-46vmax;left:50%;width:120vmax;height:120vmax;transform:translateX(-50%);animation:rotate 90s linear infinite;opacity:.55}
+@keyframes rotate{to{transform:translateX(-50%) rotate(360deg)}}
+
+/* glow orb behind title */
+.halo{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(246,212,137,.16) 0%,rgba(246,212,137,.05) 40%,transparent 70%);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}50%{transform:translateX(-50%) scale(1.12);opacity:1}}
+
+/* stars */
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--tw,4s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+
+/* floating gold motes */
+.mote{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle,var(--gold-bright),rgba(231,185,98,0) 70%);animation:rise var(--dur,16s) linear infinite;opacity:0}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  10%{opacity:var(--op,.7)}
+  90%{opacity:var(--op,.7)}
+  100%{transform:translateY(-110vh) translateX(var(--drift,40px));opacity:0}
+}
+
+/* dove flight */
+.dove-flight{position:absolute;top:18%;left:-160px;width:120px;animation:fly 26s linear infinite;z-index:1;opacity:.9}
+.dove-flight.dove2{top:32%;width:74px;animation-duration:38s;animation-delay:9s;opacity:.55}
+.dove-flight.dove3{top:10%;width:54px;animation-duration:46s;animation-delay:20s;opacity:.4}
+@keyframes fly{
+  0%{transform:translateX(0) translateY(0) rotate(2deg)}
+  25%{transform:translateX(28vw) translateY(-34px) rotate(-3deg)}
+  50%{transform:translateX(56vw) translateY(10px) rotate(2deg)}
+  75%{transform:translateX(84vw) translateY(-26px) rotate(-2deg)}
+  100%{transform:translateX(115vw) translateY(0) rotate(2deg)}
+}
+.dove-flight .wing{transform-origin:50% 46%;animation:flap .7s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+
+.hero-cross{width:74px;height:74px;margin-bottom:26px;filter:drop-shadow(0 0 26px rgba(246,212,137,.7));animation:floatCross 5s ease-in-out infinite}
+@keyframes floatCross{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.hero .eyebrow{font-size:.82rem}
+.hero h1{font-size:clamp(2.9rem,7.2vw,5.6rem);font-weight:600;line-height:1.05;margin:6px 0 10px}
+.hero .place{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.6rem);color:var(--accent);letter-spacing:.06em;margin-bottom:22px}
+.hero .lead{font-size:clamp(1rem,1.9vw,1.25rem);color:var(--ivory-dim);max-width:620px;margin:0 auto 38px;line-height:1.8}
+.hero .lead strong{color:var(--gold-bright);font-weight:600}
+.hero-cta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:70px}
+
+.stats{display:flex;gap:0;justify-content:center;flex-wrap:wrap}
+.stat{padding:0 52px;text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:12%;height:76%;width:1px;background:linear-gradient(180deg,transparent,rgba(231,185,98,.5),transparent)}
+.stat .num{font-family:var(--serif);font-size:clamp(2.6rem,5vw,3.8rem);font-weight:700;line-height:1}
+.stat .lbl{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-hint .line{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ ABOUT ============ */
+.about{background:linear-gradient(180deg,var(--night) 0%,#0e1430 100%)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"text pastor" "moments pastor";gap:70px;align-items:start}
+.about-text{grid-area:text}
+.about-moments{grid-area:moments}
+.pastor-card{grid-area:pastor}
+.about-text p{color:var(--ivory-dim);margin-bottom:18px;font-size:1.02rem;line-height:1.85}
+.about-text p strong{color:var(--gold-bright);font-weight:600}
+.drop::first-letter{font-family:var(--serif);font-size:3.4em;font-weight:700;float:left;line-height:.82;margin:6px 12px 0 0;color:var(--gold)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0}
+.about-moments{margin-top:0}
+.about-moments .eyebrow{margin-bottom:14px}
+.about-moments .moments-title{font-size:clamp(1.55rem,3vw,2rem);font-weight:600;line-height:1.15;margin-bottom:12px}
+.about-moments .section-sub{max-width:none;margin-bottom:0}
+.about-moments .gal-grid{margin-top:28px;grid-template-columns:1fr}
+.pillar{background:rgba(255,255,255,.03);border:1px solid rgba(231,185,98,.18);border-radius:16px;padding:20px 10px;text-align:center;transition:.35s}
+.pillar:hover{transform:translateY(-6px);border-color:var(--gold);background:rgba(231,185,98,.08);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.pillar .ico{font-size:1.6rem;display:block;margin-bottom:8px}
+.pillar .nm{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+.pastor-card{background:linear-gradient(160deg,rgba(231,185,98,.1),rgba(255,255,255,.03));border:1px solid rgba(231,185,98,.3);border-radius:26px;padding:42px 36px;position:sticky;top:110px;overflow:hidden}
+.pastor-card::before{content:"✟";position:absolute;right:-18px;top:-30px;font-size:9rem;color:rgba(231,185,98,.07);font-weight:700}
+.pastor-glow{width:120px;height:120px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 35% 30%,#2e3a78,var(--night-3));border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--gold-bright);box-shadow:0 0 0 8px rgba(231,185,98,.1),0 0 50px rgba(231,185,98,.3);animation:pulseGlow 4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 8px rgba(231,185,98,.1),0 0 40px rgba(231,185,98,.25)}50%{box-shadow:0 0 0 12px rgba(231,185,98,.14),0 0 70px rgba(231,185,98,.45)}}
+.pastor-card h3{text-align:center;font-size:1.8rem;font-weight:600}
+.pastor-card .role{text-align:center;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:6px 0 20px;font-weight:600}
+.pastor-card p{font-size:.93rem;color:var(--ivory-dim);line-height:1.8;margin-bottom:14px}
+.timeline{margin-top:24px;border-left:1px solid rgba(231,185,98,.3);padding-left:22px;display:grid;gap:18px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl-item .yr{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--gold-bright)}
+.tl-item .tx{font-size:.86rem;color:var(--ivory-dim)}
+.pastor-caption{margin-top:24px;padding-top:20px;border-top:1px dashed rgba(231,185,98,.3);font-family:var(--serif);font-style:italic;text-align:center;font-size:.98rem;color:var(--muted)}
+.pastor-photo{border-radius:18px;overflow:hidden;border:1.5px solid rgba(231,185,98,.5);box-shadow:0 0 44px rgba(231,185,98,.2);margin-bottom:12px;position:relative;z-index:1}
+.pastor-photo img{width:100%}
+.photo-cap{text-align:center;font-size:.7rem;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px}
+.pastor-caption img{border-radius:14px;margin:0 auto 14px;border:1px solid rgba(231,185,98,.35)}
+
+/* ============ GALLERY ============ */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.gal-item{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(231,185,98,.25);aspect-ratio:4/3;margin:0;transition:.4s}
+.gal-item:hover{border-color:var(--gold);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.gal-item:hover img{transform:scale(1.07)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(11,16,38,.94));font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--ivory-dim)}
+@media(max-width:760px){.gal-grid{grid-template-columns:1fr}}
+
+/* ============ SERVICES ============ */
+.services{background:#0e1430}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:54px}
+.svc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:36px 28px;transition:.4s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(231,185,98,.13),transparent 60%);opacity:0;transition:.4s}
+.svc:hover{transform:translateY(-8px);border-color:rgba(231,185,98,.5);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.svc:hover::before{opacity:1}
+.svc .ico{font-size:2.1rem;margin-bottom:16px;display:inline-block;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.svc h3{font-size:1.45rem;font-weight:600;margin-bottom:4px}
+.svc .time{color:var(--gold);font-weight:600;font-size:.86rem;letter-spacing:.08em;margin-bottom:12px}
+.svc p{color:var(--muted);font-size:.9rem}
+
+/* ============ MESSAGES ============ */
+.messages{background:linear-gradient(180deg,#0e1430,var(--night))}
+.msg-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:54px}
+.msg-feature{border-radius:26px;background:linear-gradient(150deg,var(--night-3),#0d1233);border:1px solid rgba(231,185,98,.25);padding:46px 42px;display:flex;flex-direction:column;min-height:430px;position:relative;transition:.4s;isolation:isolate}
+.msg-feature:hover{border-color:var(--gold);transform:translateY(-5px)}
+.msg-feature::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 80% 15%,rgba(127,156,245,.25),transparent 55%);pointer-events:none;z-index:0}
+.msg-feature-head{display:flex;align-items:center;gap:18px;margin-bottom:28px;position:relative;z-index:1}
+.play-big{width:72px;height:72px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));display:flex;align-items:center;justify-content:center;color:#241803;cursor:pointer;box-shadow:0 8px 28px rgba(231,185,98,.35);transition:transform .3s,box-shadow .3s}
+.play-big:hover{transform:scale(1.06);box-shadow:0 12px 36px rgba(231,185,98,.5)}
+.play-big svg{width:26px;height:26px;margin-left:3px;display:block}
+.tag{display:inline-block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--night);background:var(--gold);padding:5px 14px;border-radius:30px;width:max-content;position:relative;z-index:1}
+.msg-feature .series{font-size:.8rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1}
+.msg-feature h3{font-size:2.1rem;font-weight:600;line-height:1.15;margin-bottom:12px;position:relative;z-index:1}
+.msg-feature p{color:var(--ivory-dim);font-size:.95rem;max-width:480px;position:relative;z-index:1}
+.msg-meta{display:flex;gap:22px;margin:18px 0 22px;color:var(--muted);font-size:.84rem;position:relative;z-index:1}
+.msg-feature .btn{position:relative;z-index:1}
+.msg-list{display:grid;gap:18px}
+.msg-item{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px 20px;transition:.35s;cursor:pointer}
+.msg-item:hover{border-color:rgba(231,185,98,.5);transform:translateX(8px);background:rgba(231,185,98,.06)}
+.msg-item .pl{width:50px;height:50px;flex:none;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:.3s}
+.msg-item .pl svg{width:16px;height:16px;margin-left:2px}
+.msg-item:hover .pl{background:var(--gold);color:var(--night)}
+.msg-item .srs{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.msg-item h4{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin:2px 0}
+.msg-item .mt{font-size:.78rem;color:var(--muted)}
+
+/* ============ EVENTS ============ */
+.events{background:var(--night)}
+.ev-grid{display:grid;gap:20px;margin-top:54px}
+.ev{display:grid;grid-template-columns:120px 1fr auto;gap:30px;align-items:center;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px 34px;transition:.4s}
+.ev:hover{border-color:rgba(231,185,98,.5);transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.ev-date{text-align:center;border-right:1px solid rgba(231,185,98,.25);padding-right:26px}
+.ev-date .mo{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.ev-date .dy{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1;color:var(--ivory)}
+.ev h3{font-size:1.55rem;font-weight:600;margin-bottom:6px}
+.ev p{color:var(--muted);font-size:.92rem;max-width:640px}
+.ev .ev-meta{display:flex;gap:20px;margin-top:10px;font-size:.82rem;color:var(--ivory-dim);flex-wrap:wrap}
+
+/* ============ TESTIMONIES ============ */
+.testimonies{background:linear-gradient(180deg,var(--night),#0e1430)}
+.tst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;margin-top:54px}
+.tst{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;position:relative;transition:.4s;display:flex;flex-direction:column}
+.tst:hover{transform:translateY(-7px);border-color:rgba(231,185,98,.45);box-shadow:0 20px 48px rgba(0,0,0,.45)}
+.tst .qm{font-family:var(--serif);font-size:4rem;line-height:.6;color:var(--gold);opacity:.9;margin-bottom:18px}
+.tst p{color:var(--ivory-dim);font-size:.93rem;line-height:1.8;flex:1}
+.tst-foot{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+.tst .av{width:46px;height:46px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--night-3),#2e3a78);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--gold-bright);font-size:1.15rem}
+.tst .who b{display:block;font-size:.92rem}
+.tst .who span{font-size:.78rem;color:var(--muted)}
+.tst .chip{margin-left:auto;font-size:.7rem;background:rgba(231,185,98,.12);border:1px solid rgba(231,185,98,.35);color:var(--gold-bright);padding:5px 12px;border-radius:30px;white-space:nowrap}
+
+/* ============ GIVE ============ */
+.give{background:radial-gradient(ellipse 80% 90% at 50% 110%,#2a2049 0%,#0e1430 60%);overflow:hidden}
+.give-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.give h2{margin-bottom:20px}
+.give .verse{border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:26px 0;font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--gold-bright);line-height:1.6}
+.give .verse small{display:block;font-family:var(--sans);font-style:normal;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.give p{color:var(--ivory-dim)}
+.give-cta{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.partner-card{background:linear-gradient(160deg,rgba(231,185,98,.14),rgba(255,255,255,.04));border:1px solid rgba(231,185,98,.4);border-radius:26px;padding:42px 36px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.partner-card .pc-cross{width:54px;height:54px;margin:0 auto 18px;filter:drop-shadow(0 0 16px rgba(246,212,137,.6));animation:floatCross 5s ease-in-out infinite}
+.partner-card h3{font-size:1.7rem;font-weight:600;margin-bottom:8px}
+.partner-card>p{color:var(--muted);font-size:.9rem;margin-bottom:26px}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.amt{padding:13px 4px;border-radius:14px;border:1px solid rgba(231,185,98,.35);background:rgba(255,255,255,.04);color:var(--ivory);font-weight:600;cursor:pointer;transition:.3s;font-family:var(--sans);font-size:.92rem}
+.amt:hover{border-color:var(--gold)}
+.amt.sel{background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));color:#241803;border-color:transparent;box-shadow:0 8px 22px rgba(231,185,98,.4)}
+.partner-card .btn{width:100%;justify-content:center}
+
+/* ============ CONNECT ============ */
+.connect{background:#0e1430}
+.con-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:54px;margin-top:54px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:40px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.field input,.field select,.field textarea{background:rgba(11,16,38,.7);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;color:var(--ivory);font-family:var(--sans);font-size:.94rem;transition:.3s;outline:none;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,185,98,.15)}
+.field ::placeholder{color:#5a6088}
+form .btn{grid-column:1/-1;justify-content:center}
+.form-note{grid-column:1/-1;text-align:center;font-size:.84rem;color:var(--gold-bright);display:none}
+.info-cards{display:grid;gap:16px}
+.info{display:flex;gap:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:24px;transition:.35s}
+.info:hover{border-color:rgba(231,185,98,.45);transform:translateX(6px)}
+.info .ico{font-size:1.5rem}
+.info h4{font-family:var(--serif);font-size:1.2rem;margin-bottom:3px}
+.info p{font-size:.88rem;color:var(--muted)}
+
+/* ============ FOOTER ============ */
+footer{background:var(--night);border-top:1px solid rgba(231,185,98,.15);padding:80px 6vw 36px;position:relative;overflow:hidden}
+.foot-crosses{position:absolute;inset:0;pointer-events:none;opacity:.05;font-size:2rem;color:var(--gold)}
+.foot-crosses span{position:absolute;animation:floatCross 7s ease-in-out infinite}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:46px;max-width:1180px;margin:0 auto;position:relative}
+.foot-grid h5{font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:700}
+.foot-grid ul{list-style:none;display:grid;gap:10px}
+.foot-grid ul a{color:var(--muted);font-size:.9rem;transition:.3s}
+.foot-grid ul a:hover{color:var(--gold-bright);padding-left:6px}
+.foot-brand p{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:14px;font-size:1.05rem}
+.foot-loc p{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.foot-bottom{max-width:1180px;margin:60px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);text-align:center;position:relative}
+.foot-bottom .copy{font-size:.8rem;color:var(--muted)}
+.foot-bottom .jn{font-family:var(--serif);font-style:italic;font-size:1.25rem;margin-top:14px;color:var(--gold-bright)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .about-grid,.give-grid,.con-grid,.msg-grid{grid-template-columns:1fr;grid-template-areas:"text" "pastor" "moments"}
+  .pastor-card{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .ev{grid-template-columns:1fr;gap:16px}
+  .ev-date{border-right:none;border-bottom:1px solid rgba(231,185,98,.25);padding:0 0 14px;display:flex;gap:12px;justify-content:center;align-items:baseline}
+  .nav-links{padding-left:clamp(170px,24vw,240px);gap:14px}
+  .nav-links a{font-size:.78rem}
+  .nav-links a.nav-give{padding:8px 18px}
+}
+@media(max-width:760px){
+  body.menu-open{overflow:hidden;position:fixed;width:100%}
+  body.menu-open .site-header{z-index:120;background:transparent;border-bottom-color:transparent}
+  .site-header{padding:14px 5vw}
+  .brand{gap:10px;min-width:0;flex:1}
+  .brand-cross{width:38px;height:38px}
+  .brand-name{font-size:1.05rem}
+  .brand-name small{font-size:.55rem;letter-spacing:.18em}
+  .nav-drawer{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:calc(76px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:rgba(8,12,28,.5);backdrop-filter:blur(40px) saturate(1.35);-webkit-backdrop-filter:blur(40px) saturate(1.35);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+  .nav-drawer.open{opacity:1;visibility:visible;pointer-events:auto}
+  .nav-drawer .nav-links{position:static;width:min(320px,100%);height:auto;min-height:0;max-height:none;padding:4px 0 12px;margin:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;pointer-events:auto;background:rgba(20,26,58,.55);border:1px solid rgba(231,185,98,.2);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);overflow:visible;opacity:1;visibility:visible}
+  .nav-drawer .nav-links li{width:100%;max-width:none;background:none;border:none;border-radius:0;border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:none;-webkit-backdrop-filter:none;margin:0}
+  .nav-drawer .nav-links li:last-child{border-bottom:none;padding:10px 14px 6px}
+  .nav-drawer .nav-links a{display:block;padding:14px 20px;font-family:var(--serif);font-size:1.28rem;font-weight:500;color:var(--ivory);letter-spacing:.02em;text-align:center;width:100%;transition:color .25s,background .25s}
+  .nav-drawer .nav-links a:active,.nav-drawer .nav-links a:hover{color:var(--gold-bright);background:rgba(231,185,98,.07)}
+  .nav-drawer .nav-links a::after{display:none}
+  .nav-drawer .nav-links a.nav-give{display:block;width:100%;padding:14px 20px;margin:0;font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:50px;box-shadow:0 6px 22px rgba(231,185,98,.28)}
+  .nav-drawer .nav-links a.nav-give:hover{transform:none;color:#241803!important;box-shadow:0 8px 28px rgba(231,185,98,.4)}
+  .burger{display:flex;flex-shrink:0;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid rgba(231,185,98,.45);background:rgba(11,16,38,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:0;transition:border-color .25s,background .25s}
+  body.menu-open .burger{border-color:var(--gold);background:rgba(231,185,98,.12)}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .eyebrow{font-size:.68rem;letter-spacing:.14em;gap:8px;flex-wrap:wrap;justify-content:flex-start;max-width:100%}
+  .eyebrow::before,.eyebrow::after{width:22px;flex-shrink:0}
+  .center .eyebrow{justify-content:center}
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:0 26px}
+  .stat+.stat::before{display:none}
+  .stats{gap:28px}
+  .msg-feature{padding:32px 24px;min-height:auto}
+  .msg-feature h3{font-size:1.75rem}
+  .ev{grid-template-columns:1fr;gap:16px;padding:24px 22px}
+  .ev .btn{width:100%;justify-content:center}
+  form{grid-template-columns:1fr;padding:30px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:80px 5vw}
+  .hero{padding:120px 5vw 70px}
+  .hero-cta{flex-direction:column;align-items:center}
+  .hero-cta .btn{width:100%;max-width:280px;justify-content:center}
+}
+
+/* ============ GIFT REVEAL ============ */
+body.gift-locked{overflow:hidden}
+.gift-reveal{position:fixed;inset:0;z-index:9999;overflow:hidden}
+.gift-reveal-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,#1c2350 0%,var(--night) 70%);z-index:0}
+.gift-curtain{position:absolute;top:-5%;bottom:-5%;width:54%;z-index:2;background:linear-gradient(160deg,#1e1240 0%,#2a1855 35%,#150f30 70%,#0d0a20 100%);box-shadow:inset 0 0 100px rgba(0,0,0,.6),0 0 60px rgba(0,0,0,.4)}
+.gift-curtain-left{left:0;border-right:3px solid rgba(231,185,98,.35);transform-origin:left center}
+.gift-curtain-right{right:0;border-left:3px solid rgba(231,185,98,.35);transform-origin:right center}
+.gift-curtain-left::before,.gift-curtain-right::before{content:"";position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(231,185,98,.12),transparent)}
+.gift-curtain-left::before{right:0}
+.gift-curtain-right::before{left:0}
+.gift-curtain-left::after,.gift-curtain-right::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 18px,rgba(0,0,0,.08) 18px,rgba(0,0,0,.08) 20px);opacity:.6}
+.gift-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:28px 6vw;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.gift-screen{display:none;flex-direction:column;align-items:center;width:100%;max-width:640px;animation:giftScreenIn .6s ease}
+.gift-screen.active{display:flex}
+@keyframes giftScreenIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.gift-badge{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:22px;padding:8px 20px;border-radius:40px;border:1px solid rgba(231,185,98,.35);background:rgba(231,185,98,.08)}
+.gift-intro h1{font-family:var(--serif);font-size:clamp(2rem,6vw,3.2rem);font-weight:600;line-height:1.15;margin-bottom:16px}
+.gift-intro p{color:var(--ivory-dim);font-size:1.05rem;max-width:420px;margin-bottom:36px;line-height:1.7}
+.gift-letter-box{width:100%;max-height:min(52vh,480px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:28px 30px;margin-bottom:28px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(231,185,98,.25);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.gift-letter-box h2{font-family:var(--serif);font-size:clamp(1.5rem,4vw,1.9rem);font-weight:600;text-align:center;margin-bottom:20px;color:var(--ivory)}
+.gift-letter-box p{color:var(--ivory-dim);font-size:.95rem;line-height:1.85;margin-bottom:16px}
+.gift-letter-box p:last-of-type{margin-bottom:0}
+.gift-letter-box .gift-highlight{color:var(--gold-bright);font-weight:500}
+.gift-letter-box .gift-sign{margin-top:24px;padding-top:20px;border-top:1px dashed rgba(231,185,98,.3);font-family:var(--serif);font-style:italic;text-align:center;color:var(--muted);font-size:.98rem}
+.gift-letter-box .gift-sign strong{display:block;margin-top:8px;font-style:normal;color:var(--gold-bright);font-family:var(--sans);font-size:.88rem;letter-spacing:.06em}
+.gift-reveal.opening .gift-screen.active{animation:giftFadeOut .7s ease .1s forwards}
+.gift-wind{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.wind-streak{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(250,246,236,.5),rgba(231,185,98,.3),transparent);filter:blur(1px);animation:windBlow var(--dur,1.4s) ease-out var(--delay,0s) forwards;opacity:0}
+.wind-particle{position:absolute;width:var(--sz,6px);height:var(--sz,6px);border-radius:50%;background:var(--gold-bright);opacity:0;animation:windParticle var(--dur,1.8s) ease-out var(--delay,0s) forwards}
+@keyframes windBlow{0%{transform:translateX(-30vw) skewX(-20deg);opacity:0}15%{opacity:.9}100%{transform:translateX(130vw) skewX(-8deg);opacity:0}}
+@keyframes windParticle{0%{transform:translate(0,0);opacity:0}10%{opacity:.8}100%{transform:translate(var(--dx,120px),var(--dy,-80px));opacity:0}}
+.gift-reveal.opening .gift-curtain-left{animation:curtainLeft 2.4s cubic-bezier(.45,.05,.2,1) forwards}
+.gift-reveal.opening .gift-curtain-right{animation:curtainRight 2.4s cubic-bezier(.45,.05,.2,1) forwards}
+.gift-reveal.done{pointer-events:none;opacity:0;transition:opacity .5s ease}
+@keyframes giftFadeOut{to{opacity:0;transform:scale(.95) translateY(-20px)}}
+@keyframes curtainLeft{0%{transform:translateX(0) skewY(0) rotateY(0)}20%{transform:translateX(-8%) skewY(-3deg) rotateY(-8deg)}100%{transform:translateX(-130%) skewY(-12deg) rotateY(-25deg);opacity:0;filter:blur(3px)}}
+@keyframes curtainRight{0%{transform:translateX(0) skewY(0) rotateY(0)}20%{transform:translateX(8%) skewY(3deg) rotateY(8deg)}100%{transform:translateX(130%) skewY(12deg) rotateY(25deg);opacity:0;filter:blur(3px)}}
+.foot-credit{font-size:.74rem;color:var(--muted);margin-top:8px;opacity:.85}
+</style>
+</head>
+<body>
+
+<!-- ================= GIFT REVEAL ================= -->
+<div class="gift-reveal" id="giftReveal">
+  <div class="gift-reveal-bg"></div>
+  <div class="gift-curtain gift-curtain-left"></div>
+  <div class="gift-curtain gift-curtain-right"></div>
+  <div class="gift-content">
+    <div class="gift-screen gift-intro active" id="giftIntro">
+      <span class="gift-badge">🎂 Happy Birthday, Pastor!</span>
+      <h1>Hi Pastor,<br>are you ready for the <span class="gold-shimmer">Gift</span>?</h1>
+      <p>A labour of love has been prepared just for you. When you're ready, step in and see what awaits.</p>
+      <button class="btn btn-gold" id="giftBtn" type="button">Yes, I'm Ready!</button>
+    </div>
+    <div class="gift-screen gift-letter-screen" id="giftLetter">
+      <div class="gift-letter-box">
+        <h2>Happy Birthday, Pastor!</h2>
+        <p>On the day we met <span class="gift-highlight">November 4, 2024</span> I never imagined how abundantly I would be blessed. Thank you for helping shape me into the person I am today. Thank you for bringing me closer to God and strengthening my faith.</p>
+        <p>I am deeply grateful for your teachings, guidance, prayers, and blessings. Your wisdom, kindness, and encouragement have had a profound impact on my life, and I thank God for placing you in my journey.</p>
+        <p>As you celebrate your special day, I pray that God continues to bless you with good health, joy, strength, and His abundant favor. May He reward you for all the lives you have touched and continue to use you mightily for His glory.</p>
+        <p>Wishing you a very Happy Birthday and a blessed year ahead!</p>
+        <p class="gift-sign">With love, gratitude, and respect.<strong>Vaibhav Kubade</strong></p>
+      </div>
+      <button class="btn btn-gold" id="giftOpenBtn" type="button">Open Your Gift</button>
+    </div>
+  </div>
+  <div class="gift-wind" id="giftWind"></div>
+</div>
+
+<!-- ================= NAV ================= -->
+<div class="site-header" id="nav">
+  <a class="brand" href="#home">
+    <img src="images/logo-sm.png" class="brand-cross" alt="Resurrected Life Fellowship logo" style="border-radius:50%">
+    <span class="brand-name">Resurrected Life<small>Fellowship · Pune</small></span>
+  </a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#messages">Messages</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#testimonies">Testimonies</a></li>
+    <li><a href="#connect">Connect</a></li>
+    <li><a href="#give" class="nav-give">Give</a></li>
+  </ul>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="hero-sky" id="sky">
+    <!-- rotating rays of heaven -->
+    <svg class="rays" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="rayGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f6d489" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#f6d489" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g fill="url(#rayGrad)">
+        <polygon points="100,100 92,0 108,0"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(30 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(60 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(90 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(120 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(150 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(180 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(210 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(240 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(270 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(300 100 100)"/>
+        <polygon points="100,100 92,0 108,0" transform="rotate(330 100 100)"/>
+      </g>
+    </svg>
+    <div class="halo"></div>
+
+    <!-- gliding doves -->
+    <svg class="dove-flight" viewBox="0 0 100 70" fill="none">
+      <g stroke="#faf6ec" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M22 42 Q42 30 62 40 Q76 46 88 40" />
+        <path class="wing" d="M48 38 Q44 16 24 10 Q40 22 46 38" fill="rgba(250,246,236,.85)" stroke-width="1.6"/>
+        <path d="M62 40 Q72 38 78 32" stroke-width="2"/>
+      </g>
+    </svg>
+    <svg class="dove-flight dove2" viewBox="0 0 100 70" fill="none">
+      <g stroke="#faf6ec" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M22 42 Q42 30 62 40 Q76 46 88 40"/>
+        <path class="wing" d="M48 38 Q44 16 24 10 Q40 22 46 38" fill="rgba(250,246,236,.8)" stroke-width="1.6"/>
+      </g>
+    </svg>
+    <svg class="dove-flight dove3" viewBox="0 0 100 70" fill="none">
+      <g stroke="#faf6ec" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M22 42 Q42 30 62 40 Q76 46 88 40"/>
+        <path class="wing" d="M48 38 Q44 16 24 10 Q40 22 46 38" fill="rgba(250,246,236,.7)" stroke-width="1.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <svg class="hero-cross" viewBox="0 0 60 60" fill="none">
+    <circle cx="30" cy="30" r="28.5" stroke="#e7b962" stroke-width="1" opacity=".55"/>
+    <path d="M30 10v40M17 24h26" stroke="#f6d489" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>
+
+  <span class="eyebrow">Welcome to</span>
+  <h1><span class="gold-shimmer">Resurrected<br>Life Fellowship</span></h1>
+  <div class="place">Pune, Maharashtra</div>
+  <p class="lead">Bringing the <strong>Power of Jesus Christ</strong><br>to Every Heart in Pune and Beyond</p>
+  <div class="hero-cta">
+    <a href="#about" class="btn btn-gold">Our Story</a>
+    <a href="#messages" class="btn btn-ghost">▶ &nbsp;Watch Messages</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num gold-shimmer"><span class="counter" data-target="8">0</span>+</div><div class="lbl">Years of Ministry</div></div>
+    <div class="stat"><div class="num gold-shimmer"><span class="counter" data-target="15000">0</span>+</div><div class="lbl">Lives Transformed</div></div>
+  </div>
+
+  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="eyebrow reveal">Our Story</span>
+        <h2 class="section-title reveal d1">A Church Built on<br><span class="gold-shimmer">Resurrection Power</span></h2>
+        <p class="drop reveal d2" style="margin-top:24px">Resurrected Life Fellowship was founded with one burning conviction  that <strong>Jesus Christ is risen</strong>, and His risen life transforms everything it touches. What began as a small gathering of believers in Pune has grown into a vibrant community of faith, hope, and love.</p>
+        <p class="reveal d2">Under the pastoral leadership of <strong>Pastor Sharvik Londhe</strong>, the church has been a place where broken lives are made whole, where the sick are healed, and where every person discovers their God-given purpose.</p>
+        <p class="reveal d3">In <strong>2019</strong>, through divine instruction, Pastor Sharvik planted Resurrected Life Fellowship  an apostolic church established to raise believers in the power of the Holy Spirit and the truth of God's Word. Since its inception, the ministry has witnessed supernatural interventions on a regular basis, with countless lives being transformed, healed, delivered, and drawn closer to Christ.</p>
+        <p class="reveal d3">Today, Pastor Sharvik with <strong>Pastor Prerna</strong> continues to carry a vision for revival, discipleship, and the manifestation of God's power  reaching people through preaching, ministry gatherings, and digital evangelism.</p>
+        <div class="pillars reveal d4">
+          <div class="pillar"><span class="ico">🙏</span><span class="nm">Prayer</span></div>
+          <div class="pillar"><span class="ico" style="animation-delay:.5s">📖</span><span class="nm">Word</span></div>
+          <div class="pillar"><span class="ico" style="animation-delay:1s">❤️</span><span class="nm">Community</span></div>
+          <div class="pillar"><span class="ico" style="animation-delay:1.5s">🌍</span><span class="nm">Outreach</span></div>
+        </div>
+        <a href="#connect" class="btn btn-gold reveal d5">Join Our Family</a>
+      </div>
+
+      <aside class="pastor-card reveal d2">
+        <div class="pastor-photo"><img src="images/sp1.jpg" alt="Pastor Sharvik Londhe with Pastor Prerna Londhe"></div>
+        <div class="photo-cap">Pastor Sharvik &amp; Pastor Prerna Londhe</div>
+        <h3>Pastor Sharvik Londhe</h3>
+        <div class="role">Founder · Revivalist · Man of God</div>
+        <p>Pastor Sharvik Londhe is a young revivalist preacher and founder of the apostolic ministry, Resurrected Life Fellowship. His journey with Christ began in <b style="color:var(--gold-bright)">2013</b>, when he encountered the saving grace of Jesus during a crusade led by <b style="color:var(--gold-bright)">Apostle Dr. P. S. Rambabu</b> in Pune  a powerful encounter with the Holy Spirit that remained upon him for more than three months, marking the beginning of a life completely surrendered to God.</p>
+        <p>Following this divine encounter, God began to move supernaturally through his life with signs, wonders, miracles, and demonstrations of the Holy Spirit. Burdened with a passion for revival and soul-winning, he travelled across the nation, preaching the Gospel of Jesus Christ with boldness and conviction.</p>
+        <div class="timeline">
+          <div class="tl-item"><div class="yr">2013</div><div class="tx">Saved &amp; baptized in the Holy Spirit at a crusade of Apostle Dr. P. S. Rambabu, Pune</div></div>
+          <div class="tl-item"><div class="yr">2013–2019</div><div class="tx">Travels the nation preaching the Gospel with signs, wonders &amp; miracles</div></div>
+          <div class="tl-item"><div class="yr">2019</div><div class="tx">Plants Resurrected Life Fellowship by divine instruction</div></div>
+          <div class="tl-item"><div class="yr">Today</div><div class="tx">With Pastor Prerna  revival, discipleship &amp; digital evangelism</div></div>
+        </div>
+        <div class="pastor-caption"><img src="images/r1.jpg" alt="Ps. Sharvik Londhe with Apostle Dr. P. S. Rambabu">Ps. Sharvik Londhe with his spiritual father,<br>Apostle Dr. P. S. Rambabu</div>
+      </aside>
+
+      <div class="about-moments reveal d5">
+        <span class="eyebrow">Moments of Grace</span>
+        <h3 class="moments-title">Walking with the <span class="gold-shimmer">Fathers of Faith</span></h3>
+        <p class="section-sub">Cherished moments of Pastor Sharvik with his spiritual father, Apostle Dr. P. S. Rambabu</p>
+        <div class="gal-grid">
+          <figure class="gal-item"><img src="images/r2.jpg" alt="Pastor Sharvik with Apostle Dr. P. S. Rambabu at a ministry gathering" loading="lazy"><figcaption>A joyful moment with Apostle Dr. P. S. Rambabu</figcaption></figure>
+          <figure class="gal-item"><img src="images/r4.jpg" alt="Apostle Dr. P. S. Rambabu ministering to Pastor Sharvik on stage" loading="lazy"><figcaption>Receiving impartation under the apostolic covering</figcaption></figure>
+          <figure class="gal-item"><img src="images/r3.jpg" alt="Pastor Sharvik with Apostle Dr. P. S. Rambabu outdoors" loading="lazy"><figcaption>Fellowship beyond the pulpit  a father and son in the faith</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="visit">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Visit Us</span>
+    <h2 class="section-title reveal d1">Join Us This <span class="gold-shimmer">Sunday</span></h2>
+    <p class="section-sub reveal d2">All are welcome. Come as you are.</p>
+    <div class="svc-grid">
+      <div class="svc reveal d1"><span class="ico">🌅</span><h3>Supernatural Sundays</h3><div class="time">9:00 AM – 11:00 AM</div><p>Main worship service with praise, prayer, and the Word of God.</p></div>
+      <div class="svc reveal d2"><span class="ico" style="animation-delay:.4s">📖</span><h3>Bible Study</h3><div class="time">Wednesday · 7:00 PM</div><p>Deep dive into the Scriptures in a warm, interactive setting.</p></div>
+      <div class="svc reveal d3"><span class="ico" style="animation-delay:.8s">🙏</span><h3>Prayer Meeting</h3><div class="time">Friday · 7:30 PM</div><p>Corporate intercession, worship, and seeking the face of God.</p></div>
+      <div class="svc reveal d4"><span class="ico" style="animation-delay:1.2s">⚡</span><h3>EchoGen</h3><div class="time">Sunday · 5:30 PM Onwards</div><p>Word · Worship · Fellowship · Unfiltered QnA  a generation echoing the voice of God.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MESSAGES ================= -->
+<section class="messages" id="messages">
+  <div class="wrap">
+    <span class="eyebrow reveal">Messages</span>
+    <h2 class="section-title reveal d1">Recent <span class="gold-shimmer">Sermons</span></h2>
+    <p class="section-sub reveal d2">Be fed by the living Word of God</p>
+    <div class="msg-grid">
+      <div class="msg-feature reveal d1">
+        <div class="msg-feature-head">
+          <div class="play-big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="tag">Latest</span>
+        </div>
+        <div class="series">Series: The Power of the Cross</div>
+        <h3>You Are Already Healed</h3>
+        <p>Pastor Sharvik unpacks Isaiah 53:5  discovering the finished work of Christ's resurrection as the basis for our healing today.</p>
+        <div class="msg-meta"><span>📅 May 11, 2025</span><span>⏱ 48 min</span></div>
+        <a href="#" class="btn btn-gold" style="width:max-content">Watch Now</a>
+      </div>
+      <div class="msg-list">
+        <div class="msg-item reveal d2"><div class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div><div class="srs">Faith Series</div><h4>Walking on Water in 2025</h4><div class="mt">Apr 27 · 42 min</div></div></div>
+        <div class="msg-item reveal d3"><div class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div><div class="srs">Identity Series</div><h4>Who You Are in Christ</h4><div class="mt">Apr 20 · 37 min</div></div></div>
+        <div class="msg-item reveal d4"><div class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><div><div class="srs">Holy Spirit Series</div><h4>Fire That Never Goes Out</h4><div class="mt">Apr 13 · 51 min</div></div></div>
+        <a href="#" class="btn btn-ghost reveal d5" style="justify-content:center">View All Messages</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="events" id="events">
+  <div class="wrap">
+    <span class="eyebrow reveal">What's Coming</span>
+    <h2 class="section-title reveal d1">Upcoming <span class="gold-shimmer">Events</span></h2>
+    <div class="ev-grid">
+      <div class="ev reveal d1">
+        <div class="ev-date"><div class="mo">Jun</div><div class="dy">7</div></div>
+        <div><h3>Healing &amp; Miracle Night</h3><p>A special evening of worship, prayer, and expectation for signs and wonders. All are welcome to attend and bring those who need a miracle.</p>
+        <div class="ev-meta"><span>📍 Church Hall, Pune</span><span>⏰ 6:00 PM – 9:00 PM</span></div></div>
+        <a href="#connect" class="btn btn-gold">Register</a>
+      </div>
+      <div class="ev reveal d2">
+        <div class="ev-date"><div class="mo">Jun</div><div class="dy">21</div></div>
+        <div><h3>Youth Summer Camp 2025</h3><p>A 3-day camp for teenagers and young adults  worship, Word, adventure, and life-changing encounters with God.</p>
+        <div class="ev-meta"><span>📍 Camp Grounds, Lonavala</span><span>⏰ June 21–23</span></div></div>
+        <a href="#connect" class="btn btn-gold">Register</a>
+      </div>
+      <div class="ev reveal d3">
+        <div class="ev-date"><div class="mo">Jul</div><div class="dy">4</div></div>
+        <div><h3>Community Outreach – Pune</h3><p>Monthly outreach into local neighborhoods  food distribution, medical camp, prayer, and the Good News of Jesus.</p>
+        <div class="ev-meta"><span>📍 Various Locations, Pune</span><span>⏰ 9:00 AM – 1:00 PM</span></div></div>
+        <a href="#connect" class="btn btn-ghost">Volunteer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIES ================= -->
+<section class="testimonies" id="testimonies">
+  <div class="wrap center">
+    <span class="eyebrow reveal">What God Is Doing</span>
+    <h2 class="section-title reveal d1">Testimonies of <span class="gold-shimmer">His Glory</span></h2>
+    <p class="section-sub reveal d2">Real people. Real miracles. Real Jesus.</p>
+    <div class="tst-grid" style="text-align:left">
+      <div class="tst reveal d1"><div class="qm">“</div><p>I had suffered from severe back pain for 7 years. During one of Pastor Sharvik's prayer nights, I felt warmth move through my spine  I was completely healed. I haven't taken a single painkiller since.</p>
+        <div class="tst-foot"><div class="av">S</div><div class="who"><b>Suresh K.</b><span>Kharadi, Pune</span></div><span class="chip">🙌 Healing</span></div></div>
+      <div class="tst reveal d2"><div class="qm">“</div><p>My marriage was on the brink of collapse. We came to the church not knowing what to expect. Through counseling, prayer, and the love of this community, God restored what seemed irreparably broken. Today we lead a home group together.</p>
+        <div class="tst-foot"><div class="av">P</div><div class="who"><b>Priya &amp; Rahul M.</b><span>Hadapsar, Pune</span></div><span class="chip">❤️ Restoration</span></div></div>
+      <div class="tst reveal d3"><div class="qm">“</div><p>I was struggling with addiction for over a decade. The day I walked into Resurrected Life Fellowship, something shifted. By God's grace and the support of this church family, I've been free for 3 years.</p>
+        <div class="tst-foot"><div class="av">A</div><div class="who"><b>Amol D.</b><span>Wakad, Pune</span></div><span class="chip">🕊️ Deliverance</span></div></div>
+      <div class="tst reveal d1"><div class="qm">“</div><p>Doctors said I had a tumor that needed immediate surgery. The church prayed over me for two Sundays. When I went back for my scan  the tumor was gone. The doctors had no explanation. I know my God.</p>
+        <div class="tst-foot"><div class="av">M</div><div class="who"><b>Meera J.</b><span>Baner, Pune</span></div><span class="chip">✨ Miracle</span></div></div>
+      <div class="tst reveal d2"><div class="qm">“</div><p>I lost my job during COVID and nearly lost hope. This fellowship prayed with me, supported my family, and within 6 weeks I received an offer that doubled my previous salary. God's provision is real.</p>
+        <div class="tst-foot"><div class="av">V</div><div class="who"><b>Vijay N.</b><span>Aundh, Pune</span></div><span class="chip">🙏 Provision</span></div></div>
+      <div class="tst reveal d3"><div class="qm">“</div><p>I grew up in a different faith and always had questions. Pastor Sharvik never pushed  he just showed me Jesus through love, patience, and truth. I gave my life to Christ here, and my whole family has followed.</p>
+        <div class="tst-foot"><div class="av">R</div><div class="who"><b>Rajan T.</b><span>Shivajinagar, Pune</span></div><span class="chip">🌟 Salvation</span></div></div>
+    </div>
+    <a href="#connect" class="btn btn-gold reveal d2" style="margin-top:48px">Share Your Testimony</a>
+  </div>
+</section>
+
+<!-- ================= GIVE ================= -->
+<section class="give" id="give">
+  <div class="wrap">
+    <div class="give-grid">
+      <div>
+        <span class="eyebrow reveal">Partner With Us</span>
+        <h2 class="section-title reveal d1">Sow Into <span class="gold-shimmer">God's Kingdom</span></h2>
+        <p class="reveal d2">Your generosity fuels the Gospel in Pune and beyond  from healing crusades and youth camps to feeding the hungry and supporting church planters across Maharashtra.</p>
+        <div class="verse reveal d3">"Give, and it will be given to you  a good measure, pressed down, shaken together, running over."<small> Luke 6:38</small></div>
+        <p class="reveal d3">Every seed you sow is a declaration of faith.</p>
+        <div class="give-cta reveal d4">
+          <a href="#connect" class="btn btn-gold">Give Online</a>
+          <a href="#connect" class="btn btn-ghost">Become a Partner</a>
+        </div>
+      </div>
+      <div class="partner-card reveal d2">
+        <svg class="pc-cross" viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="28.5" stroke="#e7b962" stroke-width="1" opacity=".55"/>
+          <path d="M30 10v40M17 24h26" stroke="#f6d489" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Monthly Partner</h3>
+        <p>Join our family of monthly partners who keep the mission moving every single day.</p>
+        <div class="amounts">
+          <button class="amt">₹500</button>
+          <button class="amt sel">₹1,000</button>
+          <button class="amt">₹2,500</button>
+          <button class="amt">₹5,000</button>
+        </div>
+        <a href="#connect" class="btn btn-gold">Partner Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONNECT ================= -->
+<section class="connect" id="connect">
+  <div class="wrap">
+    <span class="eyebrow reveal">We'd Love to Hear From You</span>
+    <h2 class="section-title reveal d1">Get In <span class="gold-shimmer">Touch</span></h2>
+    <div class="con-grid">
+      <form id="contactForm" class="reveal d2">
+        <div class="field"><label for="fn">First Name</label><input id="fn" type="text" placeholder="Your name" required></div>
+        <div class="field"><label for="ln">Last Name</label><input id="ln" type="text" placeholder="Last name"></div>
+        <div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="your@email.com" required></div>
+        <div class="field"><label for="ph">Phone</label><input id="ph" type="tel" placeholder="+91 00000 00000"></div>
+        <div class="field full"><label for="rs">I'd like to…</label>
+          <select id="rs"><option value="" selected disabled>Select an option</option><option>Plan a visit</option><option>Request prayer</option><option>Share a testimony</option><option>Volunteer</option><option>Become a partner</option><option>Something else</option></select>
+        </div>
+        <div class="field full"><label for="ms">Message</label><textarea id="ms" rows="4" placeholder="How can we pray for you?"></textarea></div>
+        <button type="submit" class="btn btn-gold">Send Message</button>
+        <div class="form-note" id="formNote">🙏 Thank you! Your message has been received. We will reach out to you soon  God bless you!</div>
+      </form>
+      <div class="info-cards reveal d3">
+        <a class="info" href="https://maps.app.goo.gl/NMSYXrSgWUjzYHGN7" target="_blank" rel="noopener"><span class="ico">📍</span><div><h4>Find Us</h4><p>Resurrected Life Fellowship<br>Pune, Maharashtra, India<br><span style="color:var(--gold);font-weight:600">Open in Google Maps →</span></p></div></a>
+        <div class="info"><span class="ico">📞</span><div><h4>Call Us</h4><p>+91 00000 00000</p></div></div>
+        <div class="info"><span class="ico">✉️</span><div><h4>Email Us</h4><p>info@rlf.church</p></div></div>
+        <div class="info"><span class="ico">🕐</span><div><h4>Service Times</h4><p>Sunday: 9:00 AM<br>Wed: 7:00 PM · Fri: 7:30 PM</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-crosses">
+    <span style="left:6%;top:18%">✟</span><span style="left:22%;top:64%;animation-delay:1s">✟</span>
+    <span style="left:46%;top:30%;animation-delay:2s">✟</span><span style="left:64%;top:70%;animation-delay:3s">✟</span>
+    <span style="left:82%;top:22%;animation-delay:4s">✟</span><span style="left:93%;top:58%;animation-delay:5s">✟</span>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#home">
+        <img src="images/logo-sm.png" class="brand-cross" alt="Resurrected Life Fellowship logo" style="border-radius:50%">
+        <span class="brand-name">Resurrected Life<small>Fellowship · Pune</small></span>
+      </a>
+      <p>Where Resurrection Power<br>Meets Everyday Life</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#messages">Messages</a></li><li><a href="#events">Events</a></li><li><a href="#testimonies">Testimonies</a></li><li><a href="#connect">Connect</a></li></ul>
+    </div>
+    <div>
+      <h5>Connect</h5>
+      <ul><li><a href="#give">Give</a></li><li><a href="#connect">Contact</a></li><li><a href="#connect">Prayer Request</a></li><li><a href="#connect">Volunteer</a></li><li><a href="#give">Partner Program</a></li></ul>
+    </div>
+    <div class="foot-loc">
+      <h5>Location</h5>
+      <p><a href="https://maps.app.goo.gl/NMSYXrSgWUjzYHGN7" target="_blank" rel="noopener" style="color:var(--gold-bright)">Pune, Maharashtra, India ↗</a></p>
+      <p>Sunday Service: 9:00 AM</p>
+      <p>info@rlf.church</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="copy">© 2026 Vaibhav Kubade. All rights reserved. · Pastor Sharvik Londhe</div>
+    <div class="foot-credit">Website crafted with love as a birthday gift for Resurrected Life Fellowship, Pune</div>
+    <div class="jn">"I am the resurrection and the life."  John 11:25</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Gift reveal ---------- */
+(function(){
+  const reveal=document.getElementById('giftReveal');
+  const intro=document.getElementById('giftIntro');
+  const letter=document.getElementById('giftLetter');
+  const btn=document.getElementById('giftBtn');
+  const openBtn=document.getElementById('giftOpenBtn');
+  const wind=document.getElementById('giftWind');
+  if(localStorage.getItem('rlf-gift-revealed')){
+    reveal.remove();
+    return;
+  }
+  document.body.classList.add('gift-locked');
+  btn.addEventListener('click',()=>{
+    intro.classList.remove('active');
+    letter.classList.add('active');
+  });
+  function launchWind(){
+    for(let i=0;i<18;i++){
+      const s=document.createElement('div');
+      s.className=Math.random()>.45?'wind-streak':'wind-particle';
+      const top=10+Math.random()*80;
+      s.style.cssText=`top:${top}%;left:${Math.random()*20}%;--dur:${(1+Math.random()*1.2).toFixed(2)}s;--delay:${(Math.random()*.5).toFixed(2)}s;width:${(40+Math.random()*120).toFixed(0)}px`;
+      if(s.classList.contains('wind-particle')){
+        s.style.setProperty('--sz',(3+Math.random()*5).toFixed(1)+'px');
+        s.style.setProperty('--dx',(80+Math.random()*200)+'px');
+        s.style.setProperty('--dy',(-40-Math.random()*120)+'px');
+      }
+      wind.appendChild(s);
+    }
+  }
+  openBtn.addEventListener('click',()=>{
+    if(reveal.classList.contains('opening'))return;
+    openBtn.disabled=true;
+    launchWind();
+    reveal.classList.add('opening');
+    setTimeout(()=>{
+      reveal.classList.add('done');
+      document.body.classList.remove('gift-locked');
+      localStorage.setItem('rlf-gift-revealed','1');
+    },2600);
+    setTimeout(()=>reveal.remove(),3200);
+  });
+})();
+
+/* ---------- Nav ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=document.getElementById('burger'),drawer=document.getElementById('navDrawer'),links=document.getElementById('navLinks');
+function setMenu(open){
+  drawer.classList.toggle('open',open);
+  burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+  burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+  drawer.setAttribute('aria-hidden',!open);
+  document.body.classList.toggle('menu-open',open);
+}
+burger.addEventListener('click',()=>setMenu(!drawer.classList.contains('open')));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+/* ---------- Stars & motes (heavenly particles) ---------- */
+const sky=document.getElementById('sky');
+for(let i=0;i<70;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2.4+.6;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*72}%;--tw:${(Math.random()*4+2.5).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s`;
+  sky.appendChild(s);
+}
+for(let i=0;i<26;i++){
+  const m=document.createElement('div');m.className='mote';
+  const sz=Math.random()*7+3;
+  m.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;--dur:${(Math.random()*14+12).toFixed(1)}s;--drift:${(Math.random()*140-70).toFixed(0)}px;--op:${(Math.random()*.5+.3).toFixed(2)};animation-delay:${(Math.random()*18).toFixed(1)}s`;
+  sky.appendChild(m);
+}
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Animated counters ---------- */
+const fmt=n=>n.toLocaleString('en-IN');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,target=+el.dataset.target,dur=2200,t0=performance.now();
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,4);
+    el.textContent=fmt(Math.round(target*ease));
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}),{threshold:.6});
+document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
+
+/* ---------- Card spotlight follows cursor ---------- */
+document.querySelectorAll('.svc').forEach(c=>c.addEventListener('mousemove',e=>{
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+  c.style.setProperty('--my',(e.clientY-r.top)+'px');
+}));
+
+/* ---------- Giving amounts ---------- */
+document.querySelectorAll('.amt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.amt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+}));
+
+/* ---------- Contact form ---------- */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('formNote').style.display='block';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
